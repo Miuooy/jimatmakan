@@ -56,19 +56,6 @@ There's no framework, build step, backend, API keys or payments, so it can be ho
    ```
 2. Open `index.html` in any web browser. That's it: no install needed.
 
-## Try different times of day
-
-Add `?time=` to the address to pretend it's another day or time (Malaysia time). A yellow banner shows when a test time is on, with a link back to the real time.
-
-| Try this | What you'll see |
-|---|---|
-| `?time=tue-12:30#results` | Lunchtime on a weekday: lots of cafes open |
-| `?time=fri-13:00#results` | Friday prayer time: no cafe open, so it shows which opens next |
-| `?time=23:30#results` | Late night: only college cafes and the night stall |
-| `?time=sat-10:00#foodbank` | Weekend: Food Bank closed, next open Monday |
-
-Example: https://miuooy.github.io/jimatmakan/?time=fri-13:00#results
-
 ## Change the sample data
 
 All the data is in the **`SAMPLE DATA — edit freely`** section at the top of `app.js`:

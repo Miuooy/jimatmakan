@@ -186,28 +186,6 @@ legend { font-size: 1.15rem; font-weight: 700; padding: 0; margin-bottom: 10px; 
   color: var(--muted);
 }
 
-/* Test-time banner (only with ?time=...) */
-.test-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
-  padding: 10px 18px;
-  background: #fff4cc;
-  color: #3d2f00;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-bottom: 2px solid #e0c35a;
-}
-.test-banner a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;  /* big enough to tap */
-  color: #3d2f00;
-  font-weight: 800;
-}
-
 .h2 { font-size: 1.15rem; margin: 20px 0 10px; }
 .now-line { font-size: 0.95rem; color: var(--muted); margin: -4px 0 0; }
 

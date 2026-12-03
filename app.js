@@ -144,8 +144,7 @@ const FOOD_BANK = {
 
 /* =========================================================
    TIME — always Malaysia time (UTC+8), whatever the phone's
-   time zone. For testing, add ?time=fri-13:00 or ?time=23:30
-   to the address.
+   time zone.
    ========================================================= */
 
 const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -158,35 +157,14 @@ function toMin(hhmm) {
   return h * 60 + m;
 }
 
-function parseTestTime(search) {
-  const raw = new URLSearchParams(search).get('time');
-  if (!raw) return null;
-  const m = /^(?:(sun|mon|tue|wed|thu|fri|sat)-)?(\d{1,2}):(\d{2})$/i.exec(raw.trim());
-  if (!m || +m[2] > 23 || +m[3] > 59) {
-    console.warn('JimatMakan: ignoring ?time=' + raw + ' (use e.g. fri-13:00 or 23:30)');
-    return null;
-  }
-  const day = m[1] ? DAY_SHORT.findIndex(d => d.toLowerCase() === m[1].toLowerCase()) : null;
-  return { day, min: +m[2] * 60 + +m[3] };
-}
-
-const TEST_TIME = parseTestTime(location.search);
-
-/** Current Malaysia time: { day 0=Sun..6=Sat, min since midnight, dateKey, test } */
+/** Current Malaysia time: { day 0=Sun..6=Sat, min since midnight, dateKey } */
 function malaysiaNow() {
   const myt = new Date(Date.now() + MYT_OFFSET_MS); // read with getUTC* = Malaysia clock
-  const now = {
+  return {
     day: myt.getUTCDay(),
     min: myt.getUTCHours() * 60 + myt.getUTCMinutes(),
     dateKey: myt.toISOString().slice(0, 10),
-    test: false,
   };
-  if (TEST_TIME) {
-    if (TEST_TIME.day != null) now.day = TEST_TIME.day;
-    now.min = TEST_TIME.min;
-    now.test = true;
-  }
-  return now;
 }
 
 /** 780 -> "1:00pm", 1500 -> "1:00am" */
@@ -348,16 +326,6 @@ function radioOption(name, value, id, labelText, subText, checked) {
 
 function nowLine(now) {
   return `${DAY_LONG[now.day]}, ${fmtClock(now.min)} (Malaysia time)`;
-}
-
-function renderTestBanner() {
-  const now = malaysiaNow();
-  const banner = $('#test-banner');
-  banner.hidden = !now.test;
-  if (now.test) {
-    $('#test-banner-text').textContent = 'Test time on: ' + nowLine(now);
-    $('#test-banner-link').href = location.pathname + location.hash;
-  }
 }
 
 /* =========================================================
@@ -625,7 +593,7 @@ function renderMeal(id) {
 /* =========================================================
    SPENT TODAY — a RM10 day, kept on this device only.
    Stores just meal ids and prices. Resets at midnight
-   Malaysia time (real date, even with ?time= testing).
+   Malaysia time.
    ========================================================= */
 
 const DAILY_BUDGET = 10;
@@ -848,7 +816,6 @@ function showScreen() {
 
   if (screen.render(param) === false) return; // render redirected elsewhere
 
-  renderTestBanner();
   renderSpentBar();
   $('#spent-bar').hidden = screen === SCREENS.start;
   for (const s of Object.values(SCREENS)) {
@@ -890,6 +857,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // If the app is left open: keep "open now" correct and reset Spent today at midnight.
   setInterval(() => {
     renderSpentBar();
-    if (!TEST_TIME && !$('#screen-results').hidden) renderResults();
+    if (!$('#screen-results').hidden) renderResults();
   }, 60 * 1000);
 });
