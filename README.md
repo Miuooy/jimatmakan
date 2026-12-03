@@ -1,6 +1,8 @@
 # JimatMakan
 Made by: MUHAMMAD AMIRUL HAKIMI BIN SOFRI (BI24110310)
 
+Walkthrough Video: https://youtu.be/cWRnLSlNrtE
+
 **Cheap food on the UMS campus, open right now, and what the Food Bank has today.**
 
 🔗 **Live demo:** https://miuooy.github.io/jimatmakan/
