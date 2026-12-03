@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find cheap food that is open now on the UMS campus, and see what the Food Bank has today.">
+  <meta name="theme-color" content="#0b6e4f">
+  <title>JimatMakan</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b6e4f'/><text x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>JM</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">JimatMakan</p>
+        <p class="tagline">Cheap food on UMS campus</p>
+      </div>
+      <span class="sample-badge">Sample data</span>
+    </header>
+
+    <div id="test-banner" class="test-banner" role="status" hidden>
+      <span id="test-banner-text"></span>
+      <a id="test-banner-link" href="./">Use real time</a>
+    </div>
+
+    <div id="spent-bar" class="spent" hidden>
+      <div class="spent-row">
+        <p><span class="spent-label">Spent today</span> <strong id="spent-total">RM0.00</strong></p>
+        <p id="spent-left" class="spent-left"></p>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="spent-fill" class="meter-fill"></div></div>
+      <button id="spent-undo" type="button" class="btn btn-small" hidden>Undo last</button>
+    </div>
+
+    <main>
+      <!-- Screen 1: budget + place -->
+      <section id="screen-start" class="screen" aria-labelledby="start-title">
+        <h1 id="start-title" tabindex="-1">What can I eat now?</h1>
+
+        <form id="start-form" novalidate>
+          <fieldset>
+            <legend>Your budget for this meal</legend>
+            <div id="budget-options" class="options options-budget"></div>
+            <div id="custom-wrap" class="custom" hidden>
+              <label for="custom-budget">Type your amount (RM)</label>
+              <div class="rm-input">
+                <span aria-hidden="true">RM</span>
+                <input id="custom-budget" type="number" inputmode="decimal"
+                       min="1" max="50" step="0.5" placeholder="e.g. 6">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Where are you now?</legend>
+            <p class="group-label">Faculties and library</p>
+            <div id="place-options-campus" class="options options-place"></div>
+            <p class="group-label">Residential colleges</p>
+            <div id="place-options-college" class="options options-place"></div>
+          </fieldset>
+
+          <p id="start-error" class="error" role="alert"></p>
+
+          <div class="cta-bar">
+            <button type="submit" class="btn btn-primary">Show me food</button>
+          </div>
+        </form>
+
+        <p class="start-fb">Can't afford a meal today?
+          <button type="button" class="link-btn" data-go="foodbank">See what the Food Bank has</button></p>
+      </section>
+
+      <!-- Screen 2: results (filled in a later milestone) -->
+      <section id="screen-results" class="screen" aria-labelledby="results-title" hidden>
+        <button type="button" class="btn btn-back" data-go="start">&larr; Change budget or place</button>
+        <h1 id="results-title" tabindex="-1">Food you can afford</h1>
+        <p id="results-summary" class="summary"></p>
+        <p id="results-now" class="now-line"></p>
+        <div id="results-body"></div>
+      </section>
+
+      <!-- Screen 3: meal + cafe details -->
+      <section id="screen-meal" class="screen" aria-labelledby="meal-title" hidden>
+        <button type="button" class="btn btn-back" data-go="back">&larr; Back</button>
+
+        <div class="detail-head">
+          <div>
+            <h1 id="meal-title" tabindex="-1"></h1>
+            <p id="meal-cafe" class="detail-cafe"></p>
+          </div>
+          <p id="meal-price" class="detail-price"></p>
+        </div>
+        <p><span id="meal-rahmah" class="tag tag-rahmah" hidden>Menu Rahmah</span></p>
+        <p id="meal-over" class="over-note" hidden></p>
+
+        <ul class="facts">
+          <li id="meal-status" class="status"></li>
+          <li id="meal-walk" class="walk"></li>
+        </ul>
+
+        <button id="ate-btn" type="button" class="btn btn-primary"></button>
+        <div class="ate-row">
+          <p id="ate-msg" role="status"></p>
+          <button id="ate-undo" type="button" class="btn btn-small" hidden>Undo</button>
+        </div>
+
+        <h2 id="other-title" class="h2"></h2>
+        <ul id="other-list" class="meal-list"></ul>
+        <p id="other-none" class="muted" hidden>No other meals here within your budget.</p>
+
+        <h2 id="hours-title" class="h2"></h2>
+        <table class="hours"><tbody id="hours-table"></tbody></table>
+      </section>
+
+      <!-- Screen 4: Food Bank today (built in M5) -->
+      <section id="screen-foodbank" class="screen" aria-labelledby="foodbank-title" hidden>
+        <button type="button" class="btn btn-back" data-go="back">&larr; Back</button>
+        <h1 id="foodbank-title" tabindex="-1">Food Bank today</h1>
+        <p class="lead">Free food for UMS students. No payment needed.</p>
+
+        <p id="fb-status" class="fb-status"></p>
+
+        <ul class="facts">
+          <li><strong>Where:</strong> <span id="fb-where"></span><span id="fb-walk"></span></li>
+          <li><strong>Pickup time today:</strong> <span id="fb-hours-today"></span></li>
+        </ul>
+
+        <h2 id="fb-items-title" class="h2"></h2>
+        <ul id="fb-items" class="fb-items"></ul>
+
+        <div class="reserve">
+          <h2 class="h2">Reserve a pack</h2>
+          <p id="fb-pack" class="muted"></p>
+          <div id="reserve-ask">
+            <p id="reserve-when" class="reserve-when"></p>
+            <button id="reserve-btn" type="button" class="btn btn-primary">Reserve a pack</button>
+            <p class="small-note">You don't need to give your name or matric number.</p>
+          </div>
+          <div id="reserve-done" class="code-box" hidden role="status">
+            <p class="code-label">Your pickup code</p>
+            <p id="reserve-code" class="code" tabindex="-1"></p>
+            <p id="reserve-done-when" class="reserve-when"></p>
+            <p class="small-note">Sample only: nothing was sent anywhere. In a real app you would show
+              this code at the counter.</p>
+            <button id="reserve-cancel" type="button" class="btn btn-small">Cancel reservation</button>
+          </div>
+        </div>
+
+        <h2 class="h2">Opening hours</h2>
+        <table class="hours"><tbody id="fb-hours-table"></tbody></table>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Sample data only. Prices, cafes and hours are made up for this demo.
+        Nothing you choose leaves this device.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
