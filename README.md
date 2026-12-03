@@ -17,7 +17,7 @@ Many UMS undergraduates living in the residential colleges get by on about **RM1
 
 The goal: **in under 10 seconds**, show a student the meals they can afford that are **open right now** and **near where they are**. If they can't afford anything, show what the **Food Bank** has today.
 
-1. **Two quick choices on one screen:** your budget for this meal (RM3, RM5, RM8, RM10 or your own amount) and where you are now (FKI, FKJ, FPEP, FSSA, FSSK, the Library, Kolej Tun Mustapha, Kolej Tun Fuad or Kolej Tun Pengiran Ahmad Raffae). The app remembers your last choice on your device.
+1. **Two quick choices on one screen:** your budget for this meal (RM3, RM5, RM8, RM10 or your own amount) and where you are now (FKI, FKJ, FPEP, FST, FSSK, the Library, Kolej Kediaman Tun Mustapha, Kolej Kediaman Tun Fuad or Kolej Kediaman Tun Pengiran Ahmad Raffae). The app remembers your last choice on your device.
 2. **Meals you can afford:** meals at or under your budget, from cafes that are open now, nearest first. Each meal shows the price, cafe, walking minutes and a **Menu Rahmah** tag where it applies.
    - A meal only appears if its cafe will still be open when you get there.
    - If a cafe closes within 30 minutes of when you'd arrive, the meal says **Closes soon**.

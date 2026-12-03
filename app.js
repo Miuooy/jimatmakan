@@ -16,24 +16,24 @@ const PLACES = [
   { id: 'FKI',  name: 'FKI',  sub: 'Computing & Informatics', group: 'campus' },
   { id: 'FKJ',  name: 'FKJ',  sub: 'Engineering',             group: 'campus' },
   { id: 'FPEP', name: 'FPEP', sub: 'Business & Economics',    group: 'campus' },
-  { id: 'FSSA', name: 'FSSA', sub: 'Science & Natural Resources', group: 'campus' },
+  { id: 'FST',  name: 'FST',  sub: 'Science & Technology', group: 'campus' },
   { id: 'FSSK', name: 'FSSK', sub: 'Social Sciences & Humanities', group: 'campus' },
   { id: 'LIB',  name: 'Library', sub: 'Main library',         group: 'campus' },
-  { id: 'KTM',  name: 'Kolej Tun Mustapha', sub: 'Residential college', group: 'college' },
-  { id: 'KTF',  name: 'Kolej Tun Fuad',     sub: 'Residential college', group: 'college' },
-  { id: 'KTPAR', name: 'Kolej Tun Pengiran Ahmad Raffae', sub: 'Residential college', group: 'college' },
+  { id: 'KTM',  name: 'Kolej Kediaman Tun Mustapha', sub: 'Residential college', group: 'college' },
+  { id: 'KTF',  name: 'Kolej Kediaman Tun Fuad',     sub: 'Residential college', group: 'college' },
+  { id: 'KTPAR', name: 'Kolej Kediaman Tun Pengiran Ahmad Raffae', sub: 'Residential college', group: 'college' },
 ];
 
 // ---------- Walking minutes between places (ESTIMATES) ----------
 // Read as WALK[from][to]. The table must be symmetric.
 // Same place = 2 min (walking to the cafe inside the area).
-const WALK_ORDER = ['FKI', 'FKJ', 'FPEP', 'FSSA', 'FSSK', 'LIB', 'KTM', 'KTF', 'KTPAR'];
+const WALK_ORDER = ['FKI', 'FKJ', 'FPEP', 'FST', 'FSSK', 'LIB', 'KTM', 'KTF', 'KTPAR'];
 const WALK_TABLE = [
-  //FKI FKJ FPEP FSSA FSSK LIB KTM KTF KTPAR
+  //FKI FKJ FPEP FST  FSSK LIB KTM KTF KTPAR
   [  2,  6,  9,   8,  10,   6, 14, 16, 18 ], // FKI
   [  6,  2, 10,   7,  11,   7, 15, 13, 17 ], // FKJ
   [  9, 10,  2,   9,   5,   5, 12, 15, 14 ], // FPEP
-  [  8,  7,  9,   2,  10,   6, 16, 12, 18 ], // FSSA
+  [  8,  7,  9,   2,  10,   6, 16, 12, 18 ], // FST
   [ 10, 11,  5,  10,   2,   5, 11, 16, 13 ], // FSSK
   [  6,  7,  5,   6,   5,   2, 10, 12, 13 ], // LIB
   [ 14, 15, 12,  16,  11,  10,  2,  9,  7 ], // KTM
@@ -54,19 +54,19 @@ const CAFES = [
     hours: { days: [['07:30', '17:30']], sat: [['08:00', '14:00']] } },
   { id: 'c-fpep',  name: 'Cafe FPEP',  place: 'FPEP',
     hours: { days: [['07:00', '18:00']] } },
-  { id: 'c-fssa',  name: 'Cafe FSSA',  place: 'FSSA',
+  { id: 'c-fst',   name: 'Cafe FST',   place: 'FST',
     hours: { days: [['07:30', '16:30']] } },
   { id: 'c-fssk',  name: 'Cafe FSSK',  place: 'FSSK',
     hours: { days: [['07:30', '17:00']], sat: [['08:00', '13:00']] } },
   { id: 'c-lib',   name: 'Library Kiosk', place: 'LIB',
     hours: { days: [['08:00', '22:00']], sat: [['09:00', '17:00']], sun: [['09:00', '17:00']] } },
-  { id: 'c-ktm',   name: 'Cafe Kolej Tun Mustapha', place: 'KTM',
+  { id: 'c-ktm',   name: 'Cafe Kolej Kediaman Tun Mustapha', place: 'KTM',
     hours: { days: [['07:00', '23:00']], sat: 'same', sun: 'same' } },
   { id: 'c-ktm-n', name: 'Night Stall KTM', place: 'KTM',
     hours: { days: [['19:00', '26:00']], sat: 'same', sun: 'same' } },
-  { id: 'c-ktf',   name: 'Cafe Kolej Tun Fuad', place: 'KTF',
+  { id: 'c-ktf',   name: 'Cafe Kolej Kediaman Tun Fuad', place: 'KTF',
     hours: { days: [['07:00', '14:00'], ['17:00', '24:00']], sat: 'same', sun: 'same' } },
-  { id: 'c-ktpar', name: 'Cafe Kolej Tun Pengiran Ahmad Raffae', place: 'KTPAR',
+  { id: 'c-ktpar', name: 'Cafe Kolej Kediaman Tun Pengiran Ahmad Raffae', place: 'KTPAR',
     hours: { days: [['06:30', '10:30'], ['11:30', '15:00'], ['18:00', '25:00']], sat: 'same', sun: 'same' } },
 ];
 
@@ -88,10 +88,10 @@ const MEALS = [
   { cafe: 'c-fpep',  name: 'Bihun goreng',                  price: 4.00 },
   { cafe: 'c-fpep',  name: 'Nasi lemak sambal sotong',      price: 7.50 },
 
-  { cafe: 'c-fssa',  name: 'Nasi campur (2 dishes + veg)',  price: 7.00 },
-  { cafe: 'c-fssa',  name: 'Kuey teow goreng',              price: 5.00 },
-  { cafe: 'c-fssa',  name: 'Roti telur',                    price: 3.00 },
-  { cafe: 'c-fssa',  name: 'Tuaran mee',                    price: 8.00 },
+  { cafe: 'c-fst',   name: 'Nasi campur (2 dishes + veg)',  price: 7.00 },
+  { cafe: 'c-fst',   name: 'Kuey teow goreng',              price: 5.00 },
+  { cafe: 'c-fst',   name: 'Roti telur',                    price: 3.00 },
+  { cafe: 'c-fst',   name: 'Tuaran mee',                    price: 8.00 },
 
   { cafe: 'c-fssk',  name: 'Nasi lemak (plain)',            price: 3.00 },
   { cafe: 'c-fssk',  name: 'Mee hoon sup',                  price: 4.50 },
@@ -290,6 +290,9 @@ function isValidBudget(n) {
 }
 
 const saved = readStore();
+// FSSA was renamed FST: keep the choice for anyone who saved the old name.
+const RENAMED_PLACES = { FSSA: 'FST' };
+if (RENAMED_PLACES[saved.place]) saved.place = RENAMED_PLACES[saved.place];
 const state = {
   budget: isValidBudget(saved.budget) ? saved.budget : null,
   place: placeById(saved.place) ? saved.place : null,
