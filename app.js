@@ -594,13 +594,18 @@ function renderMeal(id) {
 }
 
 /* =========================================================
-   SPENT TODAY — a RM10 day, kept on this device only.
-   Stores just meal ids and prices. Resets at midnight
-   Malaysia time.
+   SPENT TODAY — measured against the budget the user picked,
+   kept on this device only. Stores just meal ids and prices.
+   Resets at midnight Malaysia time.
    ========================================================= */
 
-const DAILY_BUDGET = 10;
+const DEFAULT_LIMIT = 10; // used only before any budget has been picked
 const toSen = rm => Math.round(rm * 100);
+
+/** The amount "Spent today" is compared with: the chosen budget. */
+function spendLimit() {
+  return state.budget != null ? state.budget : DEFAULT_LIMIT;
+}
 
 function getSpent() {
   const today = malaysiaNow().dateKey;
@@ -623,10 +628,10 @@ function addSpent(mealId) {
   spent.items.push({ id: meal.id, price: meal.price });
   writeStore({ spent });
   renderSpentBar();
-  const left = (toSen(DAILY_BUDGET) - toSen(spentTotal(spent))) / 100;
+  const left = (toSen(spendLimit()) - toSen(spentTotal(spent))) / 100;
   $('#ate-msg').textContent = left >= 0
-    ? `Added ${priceText(meal.price)}. You have ${priceText(left)} left today.`
-    : `Added ${priceText(meal.price)}. You are ${priceText(-left)} over your RM${DAILY_BUDGET} day.`;
+    ? `Added ${priceText(meal.price)}. You have ${priceText(left)} left of your ${formatRM(spendLimit())} budget.`
+    : `Added ${priceText(meal.price)}. You are ${priceText(-left)} over your ${formatRM(spendLimit())} budget.`;
   $('#ate-undo').hidden = false;
 }
 
@@ -644,14 +649,15 @@ function undoSpent() {
 function renderSpentBar() {
   const spent = getSpent();
   const total = spentTotal(spent);
-  const leftSen = toSen(DAILY_BUDGET) - toSen(total);
+  const limit = spendLimit();
+  const leftSen = toSen(limit) - toSen(total);
   $('#spent-total').textContent = priceText(total);
   const left = $('#spent-left');
   left.textContent = leftSen >= 0
-    ? `${priceText(leftSen / 100)} left of RM${DAILY_BUDGET}`
-    : `${priceText(-leftSen / 100)} over RM${DAILY_BUDGET}`;
+    ? `${priceText(leftSen / 100)} left of ${formatRM(limit)}`
+    : `${priceText(-leftSen / 100)} over ${formatRM(limit)}`;
   left.classList.toggle('is-over', leftSen < 0);
-  $('#spent-fill').style.width = Math.min(100, (total / DAILY_BUDGET) * 100) + '%';
+  $('#spent-fill').style.width = Math.min(100, (total / limit) * 100) + '%';
   $('#spent-fill').classList.toggle('is-over', leftSen < 0);
   $('#spent-undo').hidden = spent.items.length === 0;
 }

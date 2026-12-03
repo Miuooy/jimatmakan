@@ -25,7 +25,7 @@ The goal: **in under 10 seconds**, show a student the meals they can afford that
    - If no cafe is open at all, it tells you which cafe opens next.
 3. **Meal and cafe details:** the cafe's opening hours for the week, how far it is to walk, and its other meals within your budget.
 4. **Food Bank today:** items and quantities (with a "Running low" label), the pickup place and pickup times. **Reserve a pack** shows a pickup code on screen. This is a sample only: no name or matric number is asked for, and nothing is sent anywhere.
-5. **Spent today:** tap **"I ate this"** to add a meal's price and see how much is left of a RM10 day. It has Undo and resets at midnight Malaysia time.
+5. **Spent today:** tap **"I ate this"** to add a meal's price and see how much is left of the budget you picked (e.g. "RM2.00 left of RM5"). It has Undo and resets at midnight Malaysia time.
 
 All open/closed times use **Malaysia time (UTC+8)**, whatever time zone the phone is set to. They include breaks such as Friday prayers (12:15pm to 2:45pm in the sample data).
 
